@@ -367,7 +367,15 @@ audio { display:none; }
   transition:max-height 0.5s ease, opacity 0.4s ease, margin-top 0.3s;
   opacity:0; margin-top:0;
 }
-.card-reflection.open { max-height:500px; opacity:1; margin-top:10px; }
+.card-reflection.open {
+  max-height:180px;
+  overflow-y:auto;
+  opacity:1;
+  margin-top:10px;
+}
+.card-reflection.open::-webkit-scrollbar { width:4px; }
+.card-reflection.open::-webkit-scrollbar-thumb { background:var(--ink); border-radius:2px; }
+.card-reflection.open::-webkit-scrollbar-track { background:transparent; }
 .reflection-body {
   font-family:'Lora',serif; font-size:0.76rem; line-height:1.82;
   color:#333; border-top:2px dashed rgba(0,0,0,0.13); padding-top:10px;
@@ -375,7 +383,81 @@ audio { display:none; }
 .reflection-body em {
   background:rgba(212,255,0,0.55); font-style:normal; padding:0 2px;
 }
-/* ── PHOTO SLOTS ── */
+/* ── ABOUT ── */
+.about-wrap {
+  width:100%;
+  border-left:3px solid var(--neon);
+  padding:6px 10px;
+  background:rgba(212,255,0,0.06);
+}
+.about-text {
+  font-family:'Caveat',cursive;
+  font-size:0.95rem;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.5;
+}
+/* ── WHAT'S NEXT ── */
+.whats-next-node {
+  display:flex; flex-direction:column; align-items:center;
+  width:400px; min-width:400px; position:relative; padding:0 20px;
+  opacity:0; transform:translateY(22px);
+  transition:opacity 0.5s ease, transform 0.5s ease;
+}
+.whats-next-node.visible { opacity:1; transform:translateY(0); }
+.whats-next-node::before {
+  content:''; position:absolute; inset:-24px; border-radius:8px; opacity:0;
+  background:radial-gradient(ellipse, rgba(212,255,0,0.09) 0%, transparent 70%);
+  transition:opacity 0.4s; pointer-events:none; z-index:-1;
+}
+.whats-next-card {
+  width:360px; padding:18px 20px 16px;
+  background:var(--ink); color:var(--paper);
+  border:2.5px solid var(--ink); border-radius:3px; position:relative;
+  box-shadow:5px 5px 0 rgba(212,255,0,0.4);
+}
+.whats-next-card::before {
+  content:'';
+  position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+  width:60px; height:18px; background:var(--tape);
+  border:1px solid rgba(200,180,80,0.45); z-index:10; border-radius:2px;
+}
+.whats-next-tag {
+  display:inline-block; font-family:'Bebas Neue',impact,sans-serif;
+  font-size:0.68rem; letter-spacing:0.22em;
+  padding:1px 8px; border-radius:2px; margin-bottom:6px;
+  border:2px solid var(--neon); background:var(--neon); color:var(--ink);
+}
+.whats-next-title {
+  font-family:'Bebas Neue',impact,sans-serif;
+  font-size:1.8rem; letter-spacing:0.05em; line-height:1.1;
+  color:var(--neon); margin-bottom:10px;
+}
+.whats-next-body {
+  font-family:'Lora',serif; font-size:0.78rem; line-height:1.82;
+  color:rgba(245,240,232,0.88); max-height:280px; overflow-y:auto;
+}
+.whats-next-body::-webkit-scrollbar { width:3px; }
+.whats-next-body::-webkit-scrollbar-thumb { background:var(--neon); border-radius:2px; }
+.whats-next-body em {
+  background:rgba(212,255,0,0.25); font-style:normal; padding:0 2px; color:var(--neon);
+}
+.whats-next-footer {
+  margin-top:14px; text-align:right;
+  font-family:'Bebas Neue',impact,sans-serif;
+  font-size:1.6rem; letter-spacing:0.1em; color:var(--neon);
+  opacity:0.8;
+}
+.wn-dot {
+  width:18px; height:18px; background:var(--neon); border:4px solid var(--ink);
+  border-radius:50%; position:relative; z-index:6;
+  margin:7px 0 3px; box-shadow:3px 3px 0 var(--ink), 0 0 20px rgba(212,255,0,0.6);
+  flex-shrink:0;
+}
+.wn-date {
+  font-family:'Caveat',cursive; font-size:0.72rem; color:var(--muted);
+  margin-bottom:6px; background:var(--bg); padding:0 7px; position:relative; z-index:3;
+}
 .card-photo {
   width:100%; height:130px;
   border:2px dashed rgba(26,23,20,0.25);
@@ -670,6 +752,11 @@ audio { display:none; }
     </div>
     <div class="music-note" id="musicNote">♫ soundtrack for this moment</div>
   </div>
+  <div class="sdiv"><span>about</span></div>
+  <div class="about-wrap">
+    <div class="about-text">I am an entrepreneur who has failed and will continue to do so.</div>
+  </div>
+
   <audio id="audioPlayer"></audio>
 
 </div><!-- /sidebar -->
@@ -836,6 +923,17 @@ audio { display:none; }
         </div>
       </div>
 
+      <!-- WHAT'S NEXT -->
+      <div class="whats-next-node" id="nodeWN">
+        <div class="wn-dot"></div>
+        <div class="wn-date">Mar 20 · Looking Ahead</div>
+        <div class="whats-next-card">
+          <div class="whats-next-tag">what's next</div>
+          <div class="whats-next-title">Carpe Diem.</div>
+          <div class="whats-next-body">Looking at my future, it is clear that creativity will play a massive role. With the adoption of AI into every industry, if you are not constantly curious you will fall behind — it will take such persistence to keep up and grow alongside it. I want to be a founder in my lifetime, and without innovation success can be very difficult.<br><br>So, what I will take from this class on my future endeavors is <em>a sincere dedication to growth</em> and aspiring for something beyond an A. Today in class I told some people struggling with ESP 103 that the key to success is to not fear Prof Z, and they responded very clearly: "I am not scared of that guy." But when I asked if they were fine with failing his class, they were clearly worried. <em>This is a clear reference to life</em> — the fear of failure is exactly what prevents success.<br><br>Staying in that safe comfortable zone will not let you get out to succeed. <em>What you risk is what you open yourself to gain.</em> What I am taking away from this class is that there is no right or wrong answer — but if you do not challenge yourself to range out and find the right answer, you will stay in that same spot and always wonder why.<br><br><strong style="color:var(--neon);font-family:'Bebas Neue',impact;font-size:1.1rem;letter-spacing:0.1em;">Carpe Diem.</strong></div>
+        </div>
+      </div>
+
     </div><!-- /track -->
   </div><!-- /scroll -->
 </div><!-- /timeline-area -->
@@ -874,14 +972,6 @@ const noteEl  = document.getElementById('musicNote');
 const audio   = document.getElementById('audioPlayer');
 
 slider.addEventListener('input', () => go(+slider.value));
-
-function go(v) {
-  v = Math.max(0, Math.min(100, v));
-  fill.style.width = v + '%';
-  scroll.style.transform = `translateX(-${(v/100)*W*(NUM-1)}px)`;
-  const w = Math.min(Math.floor((v/100)*NUM), NUM-1);
-  if (w !== week) { week = w; panda(w); nodeActive(w); musicInfo(w); jumpsActive(w); }
-}
 
 function panda(i) {
   svgs.forEach(s => s.classList.remove('active'));
@@ -927,6 +1017,20 @@ function toggleCard(card) {
 // Init
 panda(0); nodeActive(0); musicInfo(0);
 nodes.forEach((n,i) => setTimeout(() => n.classList.add('visible'), 100+i*95));
+setTimeout(() => {
+  const wn = document.getElementById('nodeWN');
+  if (wn) wn.classList.add('visible');
+}, 100 + 6*95);
+
+function go(v) {
+  v = Math.max(0, Math.min(100, v));
+  fill.style.width = v + '%';
+  // 5 gaps of W between 6 week nodes + 400px What's Next node
+  const maxOffset = W * (NUM - 1) + 400;
+  scroll.style.transform = `translateX(-${(v/100)*maxOffset}px)`;
+  const w = Math.min(Math.floor((v/100)*NUM), NUM-1);
+  if (w !== week) { week = w; panda(w); nodeActive(w); musicInfo(w); jumpsActive(w); }
+}
 
 // ── DRAG & DROP PHOTOS ──────────────────────
 document.querySelectorAll('.card-photo').forEach(slot => {
